@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Dourali — Semijoias</title>
+  <meta name="description" content="Catálogo Dourali Semijoias. Faça seu pedido pelo WhatsApp (19) 99584-6787." />
+  <meta name="theme-color" content="#1c1714" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-linha">
+      <a class="marca" href="./" aria-label="Dourali — início">
+        <span class="marca-nome">Dourali</span>
+        <span class="marca-sub">semijoias</span>
+      </a>
+      <div class="busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.24-1.4 1.4-4.24-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+        <input id="busca" type="search" placeholder="Buscar por nome ou código" autocomplete="off" />
+      </div>
+      <div class="topo-admin so-admin">
+        <span class="selo-admin">Admin</span>
+        <button class="btn-icone" id="btnMenu" aria-label="Ferramentas do admin">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="categorias" id="categorias" aria-label="Categorias"></nav>
+  </header>
+
+  <section class="barra">
+    <div class="barra-info">
+      <h1 id="tituloLista">Todos os produtos</h1>
+      <span id="contagem" class="contagem"></span>
+    </div>
+    <div class="barra-acoes so-admin">
+      <label class="chave">
+        <input type="checkbox" id="modoEdicao" />
+        <span class="chave-trilho"><span class="chave-bola"></span></span>
+        <span>Editar preços</span>
+      </label>
+      <label class="chave">
+        <input type="checkbox" id="modoSelecao" />
+        <span class="chave-trilho"><span class="chave-bola"></span></span>
+        <span>Selecionar</span>
+      </label>
+      <select id="filtroPreco" aria-label="Filtrar por preço">
+        <option value="todos">Todos</option>
+        <option value="com">Com preço</option>
+        <option value="sem">Sem preço</option>
+      </select>
+    </div>
+  </section>
+
+  <main>
+    <div id="grade" class="grade"></div>
+    <div id="vazio" class="vazio-lista" hidden></div>
+    <button id="maisBtn" class="btn-mais" hidden>Ver mais produtos</button>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-marca">Dourali <span>semijoias</span></div>
+    <a class="rodape-zap" id="rodapeZap" target="_blank" rel="noopener">Pedidos pelo WhatsApp · (19) 99584-6787</a>
+    <button class="rodape-admin" id="btnEntrar">Área do admin</button>
+    <button class="rodape-admin so-admin" id="btnSair">Sair do admin</button>
+  </footer>
+
+  <!-- barra de alterações não salvas (admin) -->
+  <div class="salvar-barra" id="barraSalvar" hidden>
+    <span id="salvarTexto">Alterações não salvas</span>
+    <div>
+      <button class="btn-linha" id="descartar">Descartar</button>
+      <button class="btn-ouro" id="salvar">Salvar para todos</button>
+    </div>
+  </div>
+
+  <!-- barra de seleção (admin) -->
+  <div class="selecao" id="barraSelecao" hidden>
+    <span id="selContagem">0 selecionados</span>
+    <div>
+      <button class="btn-linha" id="selTodos">Selecionar visíveis</button>
+      <button class="btn-linha" id="selLimpar">Limpar</button>
+      <button class="btn-ouro" id="selBaixar">Baixar imagens</button>
+    </div>
+  </div>
+
+  <!-- detalhe do produto -->
+  <dialog id="detalhe" class="painel">
+    <form method="dialog" class="painel-fechar"><button aria-label="Fechar">✕</button></form>
+    <div class="detalhe-corpo">
+      <div class="detalhe-fotos">
+        <div class="det-circulo"><img id="detFoto" alt="" /></div>
+        <div id="detMinis" class="detalhe-minis"></div>
+      </div>
+      <div class="detalhe-info">
+        <span id="detCategoria" class="det-cat"></span>
+
+        <div class="so-publico">
+          <h2 id="detNomeTxt" class="det-nome"></h2>
+          <span id="detCodigoTxt" class="det-cod"></span>
+          <span id="detPrecoTxt" class="det-preco"></span>
+        </div>
+
+        <div class="so-admin det-campos">
+          <label class="campo"><span>Nome</span><input id="detNome" /></label>
+          <label class="campo"><span>Código</span><input id="detCodigo" /></label>
+          <label class="campo"><span>Preço (R$)</span><input id="detPreco" inputmode="decimal" placeholder="0,00" /></label>
+        </div>
+
+        <p id="detDetalhes" class="det-detalhes"></p>
+
+        <a id="detPedido" class="btn-pedido grande" target="_blank" rel="noopener"></a>
+
+        <div class="det-acoes so-admin">
+          <button class="btn-ouro" id="detBaixar">Baixar imagem</button>
+          <button class="btn-linha" id="detCompartilhar" hidden>Compartilhar</button>
+          <button class="btn-texto" id="detRestaurar">Restaurar nome e código originais</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- login do admin -->
+  <dialog id="login" class="painel painel-pequeno">
+    <form method="dialog" class="painel-fechar"><button aria-label="Fechar">✕</button></form>
+    <form id="formLogin" class="login-corpo">
+      <span class="marca-nome">Dourali</span>
+      <h2>Área do admin</h2>
+      <label class="campo"><span>Senha</span><input id="senha" type="password" autocomplete="current-password" required /></label>
+      <p class="erro" id="loginErro" hidden></p>
+      <button class="btn-ouro" type="submit" id="btnLogin">Entrar</button>
+    </form>
+  </dialog>
+
+  <!-- ferramentas do admin -->
+  <dialog id="ferramentas" class="painel painel-lateral">
+    <form method="dialog" class="painel-fechar"><button aria-label="Fechar">✕</button></form>
+    <h2>Ferramentas</h2>
+
+    <section class="bloco">
+      <h3>Preço em massa</h3>
+      <label class="campo"><span>Categoria</span><select id="massaCategoria"></select></label>
+      <label class="campo"><span>Preço (R$)</span><input id="massaPreco" inputmode="decimal" placeholder="0,00" /></label>
+      <label class="check"><input type="checkbox" id="massaSoVazios" checked /> Só nos produtos ainda sem preço</label>
+      <button class="btn-ouro" id="massaAplicar">Aplicar</button>
+    </section>
+
+    <section class="bloco">
+      <h3>Ajuste percentual</h3>
+      <p class="ajuda">Aumenta ou diminui os preços já definidos da categoria escolhida acima.</p>
+      <div class="linha">
+        <input id="ajustePct" inputmode="decimal" placeholder="Ex.: 10 ou -15" />
+        <button class="btn-linha" id="ajusteAplicar">Aplicar %</button>
+      </div>
+      <p class="ajuda">Depois de usar essas ferramentas, toque em <b>Salvar para todos</b>.</p>
+    </section>
+
+    <section class="bloco">
+      <h3>Imagem para download</h3>
+      <label class="check"><input type="checkbox" id="optMarca" /> Mostrar o nome da loja na imagem</label>
+      <label class="check"><input type="checkbox" id="optZap" /> Mostrar o WhatsApp de pedidos na imagem</label>
+      <label class="campo"><span>Formato</span>
+        <select id="optFormato">
+          <option value="retrato">Retrato 1080×1350 (feed/WhatsApp)</option>
+          <option value="quadrado">Quadrado 1080×1080</option>
+          <option value="story">Story 1080×1920</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="bloco">
+      <h3>Backup dos preços</h3>
+      <p class="ajuda">Guarde uma cópia dos preços em arquivo. Ao importar, os preços entram como alterações; depois toque em <b>Salvar para todos</b>.</p>
+      <div class="linha">
+        <button class="btn-linha" id="exportar">Exportar backup</button>
+        <label class="btn-linha arquivo">Importar backup<input type="file" id="importar" accept=".json,application/json" hidden /></label>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <h3>Produtos</h3>
+      <p class="ajuda" id="infoBase"></p>
+      <button class="btn-linha" id="atualizarBase">Atualizar lista agora</button>
+    </section>
+  </dialog>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+  <canvas id="tela" hidden></canvas>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
