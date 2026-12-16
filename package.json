@@ -1,11 +1,14 @@
 {
   "name": "dourali-catalogo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Catálogo Dourali com preços editáveis e download de imagens dos produtos",
+  "description": "Catálogo Dourali com preços salvos pelo admin e pedidos pelo WhatsApp",
   "scripts": {
     "importar": "node scripts/importar.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
   },
   "engines": {
     "node": ">=18"
