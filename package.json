@@ -1,0 +1,13 @@
+{
+  "name": "dourali-catalogo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Catálogo Dourali com preços editáveis e download de imagens dos produtos",
+  "scripts": {
+    "importar": "node scripts/importar.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
